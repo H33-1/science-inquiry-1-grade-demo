@@ -6,12 +6,12 @@
   <meta name="referrer" content="no-referrer">
   <title>과학탐구실험1 | 교사 관리</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="config.js"></script>
+  <script defer src="config.js?v=20261201-3"></script>
   <script defer src="teacher.js"></script>
 </head>
 <body>
 <main class="layout">
-  <header><p class="term">2026학년도 2학기 · 온라인 공동교육과정</p><h1>교사 관리</h1><p class="subtitle">과학탐구실험1 수행평가</p></header>
+  <header><p class="term">2026학년도 2학기 · 온라인 공동교육과정 · 가상 데이터 데모</p><h1>교사 관리</h1><p class="subtitle">과학탐구실험1 수행평가</p></header>
   <section class="card stack" id="teacher-launcher">
     <p id="teacher-launch-status" role="status">교사 관리가 아직 연결되지 않았습니다. 관리자에게 배포 주소를 확인해 주세요.</p>
     <div id="teacher-unconnected" class="unconnected" hidden></div>
@@ -39,7 +39,7 @@
     <section class="card stack">
       <h2>CSV 등록</h2>
       <p class="hint">미리보기 후 등록하면 현재 학생 명단과 점수가 갱신됩니다. 같은 번호와 이름의 피드백은 유지됩니다.</p>
-      <label id="drop">CSV 파일 선택 또는 여기에 놓기<input id="csv" type="file" accept=".csv,text/csv"></label>
+      <label id="drop">CSV 파일 선택 또는 여기에 놓기<input id="csv" type="file"></label>
       <div id="preview" hidden>
         <h3 id="preview-title"></h3>
         <div class="table-scroll"><table id="preview-table"></table></div>
