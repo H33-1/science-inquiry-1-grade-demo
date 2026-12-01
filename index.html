@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>과학탐구실험1 | 수행평가 성적 조회</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="student.js"></script>
+</head>
+<body>
+<main class="layout">
+  <header>
+    <p class="term">2026학년도 2학기 · 온라인 공동교육과정</p>
+    <h1>과학탐구실험1</h1>
+    <p class="subtitle">수행평가 성적 조회</p>
+  </header>
+  <section id="student-launcher" class="card">
+    <p id="launch-status" role="status">성적 조회가 아직 연결되지 않았습니다. 관리자에게 배포 주소를 확인해 주세요.</p>
+    <div id="student-unconnected" class="unconnected" hidden></div>
+    <p id="student-direct-row" hidden><a id="student-direct" target="_blank" rel="noopener noreferrer">조회 화면 새 탭에서 열기</a></p>
+    <iframe id="student-frame" title="수행평가 성적 조회 양식" referrerpolicy="no-referrer" hidden></iframe>
+  </section>
+  <footer><a href="teacher.html">교사 관리</a></footer>
+</main>
+<template id="student-app">
+  <form id="lookup-form" class="stack" autocomplete="off">
+    <div class="fields">
+      <label>수강반<select name="group" required><option value="">선택</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+      <label>공동교육과정 번호<input name="number" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" required></label>
+      <label>이름<input name="name" maxlength="80" required></label>
+    </div>
+    <button type="submit">성적 조회</button>
+  </form>
+  <p id="lookup-status" role="status"></p>
+  <section id="lookup-result" hidden>
+    <h2>수행평가 결과</h2>
+    <div class="table-scroll"><table><thead><tr><th>평가 영역</th><th>점수</th><th>만점</th></tr></thead><tbody id="scores"></tbody><tfoot id="total"></tfoot></table></div>
+    <div id="feedback-block" hidden><h3>선생님 피드백</h3><p id="feedback" class="feedback"></p></div>
+  </section>
+  <button id="lookup-clear" class="secondary" type="button">조회 종료 및 초기화</button>
+  <p class="hint">점수에 이의가 있으면 담당 선생님께 직접 연락해 주세요.</p>
+</template>
+</body>
+</html>
+
