@@ -211,8 +211,8 @@ function teacherApp() {
     if (!file || busy || !select.value) return;
     run(async () => {
       closePreview();
-      if (!/\.csv$/i.test(file.name) || file.size === 0 || file.size > 262144) {
-        throw new Error('256 KiB 이하의 UTF-8 CSV 파일을 선택해 주세요.');
+      if (file.size === 0 || file.size > 262144) {
+        throw new Error('256 KiB 이하의 UTF-8 또는 CP949 CSV 파일을 선택해 주세요.');
       }
       const payload = {filename: file.name, base64: await readCsv(file)};
       const students = await request('preview', payload);
